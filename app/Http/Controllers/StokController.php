@@ -25,7 +25,7 @@ class StokController extends Controller
             if ($request->status == 'Habis') {
                 $query->where('stok_akhir', '<=', 0);
             } elseif ($request->status == 'Menipis') {
-                $query->where('stok_akhir', '>', 0)->where('stok_akhir', '<=', 5);
+                $query->where('stok_akhir', '>', 0)->where('stok_akhir', '<=', 4);
             } elseif ($request->status == 'Aman') {
                 $query->where('stok_akhir', '>', 5);
             }

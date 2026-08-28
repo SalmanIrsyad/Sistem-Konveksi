@@ -1,36 +1,43 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Dashboard</title>
+    
+    <!-- Script Tema Bawaan Template -->
+    <script>
+        !function(){try{var t=localStorage.getItem("dash26-theme"),e=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",t||(e?"dark":"light"))}catch(t){document.documentElement.setAttribute("data-theme","light")}}()
+    </script>
+    
+    <!-- 1. BUNGKUS SCRIPT DENGAN asset() -->
+    <script defer="defer" src="{{ asset('runtime.js') }}"></script>
+    <script defer="defer" src="{{ asset('vendor-fullcalendar.js') }}"></script>
+    <script defer="defer" src="{{ asset('vendor-chartjs.js') }}"></script>
+    <script defer="defer" src="{{ asset('vendors.js') }}"></script>
+    <script defer="defer" src="{{ asset('2026.js') }}"></script>
+    
+    <!-- 2. BUNGKUS CSS DENGAN asset() -->
+    <link href="{{ asset('style.css') }}" rel="stylesheet">
+</head>
+<body data-active="dashboard" data-crumbs="Workspace | Dashboard">
+    <div class="shell">
+        
+        <!-- Panggil Sidebar -->
+        @include('layouts.components.sidebar')
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <div class="main">
+            <!-- Panggil Navbar -->
+            @include('layouts.components.navbar')
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
-
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
-
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
+            <!-- Area Konten Dinamis -->
+            <main class="content">
+                @yield('content')
             </main>
+
+            <!-- Panggil Footer -->
+            @include('layouts.components.footer')
         </div>
-    </body>
+    </div>
+</body>
 </html>
